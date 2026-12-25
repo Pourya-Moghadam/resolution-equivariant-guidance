@@ -25,23 +25,23 @@
 <text x="530.8" y="400" font-size="12" text-anchor="middle" fill="#898781">4K</text>
 <text x="667.6" y="400" font-size="12" text-anchor="middle" fill="#898781">5K</text>
 <text x="394.0" y="424" font-size="12" text-anchor="middle" fill="#c3c2b7">Output resolution (1K = 1024 × 1024 px, the training resolution)</text>
-<path d="M120.4,133.8 L257.2,137.7 L394.0,152.3 L530.8,171.5 L667.6,208.4" fill="none" stroke="#199e70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.4,133.8 L257.2,137.7 L394.0,152.3 L530.8,171.5 L667.6,212.3" fill="none" stroke="#199e70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="120.4" cy="133.8" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="257.2" cy="137.7" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="394.0" cy="152.3" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="530.8" cy="171.5" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="667.6" cy="208.4" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
-<text x="679.6" y="212.4" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">22.3</text>
-<path d="M120.4,136.6 L257.2,151.4 L394.0,210.6 L530.8,269.6 L667.6,312.8" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="667.6" cy="212.3" r="4.5" fill="#199e70" stroke="#1a1a19" stroke-width="2"/>
+<text x="679.6" y="216.3" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">21.8</text>
+<path d="M120.4,136.6 L257.2,151.4 L394.0,210.6 L530.8,269.6 L667.6,315.9" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="120.4" cy="136.6" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="257.2" cy="151.4" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="394.0" cy="210.6" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="530.8" cy="269.6" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="667.6" cy="312.8" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
-<text x="679.6" y="316.8" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">8.6</text>
-<path d="M394.0,141.9 L530.8,147.2 L667.6,149.7" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="667.6" cy="315.9" r="4.5" fill="#d95926" stroke="#1a1a19" stroke-width="2"/>
+<text x="679.6" y="319.9" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">8.2</text>
+<path d="M394.0,141.9 L530.8,147.2 L667.6,152.0" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="394.0" cy="141.9" r="4.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
 <circle cx="530.8" cy="147.2" r="4.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
-<circle cx="667.6" cy="149.7" r="4.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
-<text x="679.6" y="153.7" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">30.0</text>
+<circle cx="667.6" cy="152.0" r="4.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>
+<text x="679.6" y="156.0" font-size="13" font-weight="600" fill="#f0efec" stroke="#1a1a19" stroke-width="4" paint-order="stroke">29.7</text>
 </svg>

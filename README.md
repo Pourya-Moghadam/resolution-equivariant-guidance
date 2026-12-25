@@ -6,7 +6,7 @@ Research in progress (started October 2026); a manuscript is in preparation for 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quality_vs_resolution_dark.svg">
-  <img src="assets/quality_vs_resolution_light.svg" alt="Line chart of HPSv2 score against output resolution on Lumina-Image 2.0. Plain CFG at the native weight falls from 31.8 at 1K to 8.6 at 5K. Plain CFG with the weight re-tuned at each size falls to 22.3 at 5K. REG at the native weight stays between 31.1 and 30.0 from 3K to 5K." width="800">
+  <img src="assets/quality_vs_resolution_light.svg" alt="Line chart of HPSv2 score against output resolution on Lumina-Image 2.0. Plain CFG at the native weight falls from 31.8 at 1K to 8.2 at 5K. Plain CFG with the weight re-tuned at each size falls to 22.3 at 5K. REG at the native weight stays between 31.1 and 30.0 from 3K to 5K." width="800">
 </picture>
 
 <img src="assets/gallery_4k_6k.jpg" alt="Three prompts (a portrait, a figure balancing on a beam above clouds, a night street) sampled from Lumina-Image 2.0 at 4K and 6K. Plain CFG at weight 4 is washed out at 4K; plain CFG at weight 16 recovers the subject at 4K with heavy contrast and loses it at 6K; REG at weight 4 keeps the subject at both sizes." width="800">
@@ -19,7 +19,7 @@ Research in progress (started October 2026); a manuscript is in preparation for 
 | **Output sizes** | 3K, 4K, 5K and 6K (up to 6144 × 6144 on one 32 GB GPU) |
 | **Evaluation** | 100 prompts per size with paired bootstrap intervals, plus GenEval (553 prompts) and DrawBench (200 prompts) |
 | **Training** | None. REG changes only how the guidance update is assembled at sampling time |
-| **Cost** | +2 % time at 3K and +14 % at 4K over plain guidance, same peak memory |
+| **Cost** | +4 % time at 3K, +14 % at 4K and +11 % at 5K over plain guidance, same peak memory |
 
 ## Contents
 
@@ -43,7 +43,7 @@ Research in progress (started October 2026); a manuscript is in preparation for 
 ## Summary
 
 - **Problem.** Image models such as Lumina-Image 2.0 and Qwen-Image are trained at about 1K. Recent methods (dynamic NTK, YaRN, DyPE) adjust the positional encoding so the same model can generate 2K to 4K images, but they leave *guidance* at its training-resolution setting. Classifier-free guidance (CFG) is the control that decides how strongly the image follows the prompt.
-- **Finding.** That setting stops working as resolution grows. At the native weight, quality falls from 31.8 HPSv2 at 1K to 13.9 at 4K and 8.6 at 5K. Raising the weight fourfold recovers only part of the loss, and at 6K the re-tuned weight has collapsed too.
+- **Finding.** That setting stops working as resolution grows. At the native weight, quality falls from 31.8 HPSv2 at 1K to 13.9 at 4K and 8.2 at 5K. Raising the weight fourfold recovers only part of the loss, and at 6K the re-tuned weight has collapsed too.
 - **Diagnosis.** The error sits in the coarse, layout-level part of the model's prediction, and it is the same in the prompted and unprompted branches. Guidance amplifies the difference between those branches, so it cannot remove an error they share.
 - **Method.** REG takes that coarse part from a cheap extra pass at the training resolution, where the model is reliable, and keeps the fine detail from the full-resolution pass. Nothing is trained and nothing is tuned per resolution.
 - **Result.** With the unchanged native weight, REG holds 29 to 31 HPSv2 from 3K to 6K on Lumina-Image 2.0 and is above the best re-tuned plain weight at every size, by +1.4 at 3K up to +15.2 at 6K (paired, 100 prompts).
@@ -55,7 +55,7 @@ Research in progress (started October 2026); a manuscript is in preparation for 
 
 *HPSv2 against the guidance weight on Lumina-Image 2.0 at 3K, 4K and 5K (bands: 95 % intervals over prompts). Plain CFG (grey) needs a four times larger weight at 4K than at 1K and still falls short of the dashed reference (plain CFG at 2K, where the model is near native). With the native anchor (blue) and the full REG rule (red), every weight behaves as it does at the native resolution.*
 
-At the training resolution the weight hardly matters: every weight from 5 to 12 is within 0.1 HPSv2. Above it the weight is decisive, and the best value moves from 4 to 16. A first guess is that the guidance signal is simply too weak at high resolution. The measurements say otherwise:
+At the training resolution the weight hardly matters: every weight from 5 to 12 is within 0.2 HPSv2. Above it the weight is decisive, and the best value moves from 4 to 16. A first guess is that the guidance signal is simply too weak at high resolution. The measurements say otherwise:
 
 <img src="assets/diagnosis.png" alt="Three panels. (a) The relative size of the guidance difference in the native band is the same at every output size. (b) HPSv2 of plain CFG at the native weight collapses with size. (c) A replacement experiment at 4K: taking the coarse band of the guidance difference from a native pass is worse than plain CFG, while taking the coarse band of the base prediction from a native pass recovers the score." width="800">
 
@@ -101,7 +101,7 @@ Conventions for every table: HPSv2.1 and CLIP score are ×100; higher is better 
 | Lumina-Image 2.0, 4K | plain CFG, w = 4 | 100 | 13.9 | −1.28 | 23.0 | 0.150 | 0 % | +16.1 [14.8, 17.5] |
 | | plain CFG, w = 16 | 100 | 26.6 | 0.56 | 35.0 | 0.038 | 8 % | +3.4 [2.8, 4.1] |
 | | **REG, w = 4** | 100 | **30.1** | **1.32** | **37.4** | **0.023** | **4 %** | |
-| Lumina-Image 2.0, 5K | plain CFG, w = 4 | 50 | 8.6 | −2.17 | 12.8 | 0.250 | 0 % | +21.5 [20.2, 22.7] |
+| Lumina-Image 2.0, 5K | plain CFG, w = 4 | 100 | 8.2 | −2.14 | 13.0 | 0.244 | 0 % | +21.6 [20.6, 22.5] |
 | | plain CFG, w = 16 | 100 | 21.8 | −0.20 | 31.7 | 0.099 | 8 % | +7.9 [6.9, 9.0] |
 | | **REG, w = 4** | 100 | **29.7** | **1.28** | **37.4** | **0.038** | **0 %** | |
 | Lumina-Image 2.0, 6K ¹ | plain CFG, w = 16 | 100 | 14.2 | −1.41 | 22.9 | 0.168 | 0 % | +15.2 [13.9, 16.5] |

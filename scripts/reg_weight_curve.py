@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """Weight-curve figure: HPSv2 against CFG weight for plain CFG, the single-level anchor and the pyramid anchor, at 3K
-(n = 100 prompts), 4K and 5K (n = 50), all on the same kill-or-go prompts and seeds.
+(n = 100 prompts), 4K (n = 50) and 5K (n = 100, the merged lumina_5k_n100), all on the same kill-or-go prompts and seeds.
 
   python scripts/reg_weight_curve.py [--metric hps|ir] [--fig results/reg_weight_curve.png] [--csv results/reg_weight_curve.csv]
 
 Reads per-image preference records (<out>/pref/<id>.json) of kill_or_go (plain, trunc 1.0), reg_anchor_grid
-(tags.method anchor_base), reg_pyramid_grid and reg_5k_grid (anchor_base_pyr; anchor_base_pyr_s12 dotted = the rule at 4K/5K).
+(tags.method anchor_base), reg_pyramid_grid and lumina_5k_n100 (anchor_base_pyr; anchor_base_pyr_s12 dotted = the rule at 4K/5K).
 Points are cell means with bootstrap 95 % CIs over prompts. The 2K plain curve is drawn as the native reference.
 """
 from __future__ import annotations
@@ -25,15 +25,15 @@ rng = np.random.default_rng(0)
 SERIES = [  # key, label, colour (fixed order; one hue per method), linestyle, marker
     ("cfg", "plain CFG", "#5b6b7a", "-", "o"),
     ("anchor_base", "single anchor (native band)", "#1b7fd1", "-", "s"),
-    ("anchor_base_s12", "single anchor + super-native 12 (rule at 3K)", "#1b7fd1", ":", "^"),
-    ("anchor_base_pyr", "pyramid anchor (REG)", "#d1431b", "-", "D"),
-    ("anchor_base_pyr_s12", "pyramid + super-native 12", "#d1431b", ":", "^"),
+    ("anchor_base_s12", "single anchor + super-native 12 (REG at 3K)", "#1b7fd1", ":", "^"),
+    ("anchor_base_pyr", "pyramid anchor", "#d1431b", "-", "D"),
+    ("anchor_base_pyr_s12", "pyramid + super-native 12 (REG at 4K, 5K)", "#d1431b", ":", "^"),
 ]
 
 
 def load(metric):
     cells = defaultdict(dict)  # (size, method, cfg) -> prompt -> value
-    for name in ("kill_or_go", "reg_anchor_grid", "reg_pyramid_grid", "reg_5k_grid"):
+    for name in ("kill_or_go", "reg_anchor_grid", "reg_pyramid_grid", "lumina_5k_n100"):
         for f in glob.glob(str(R / name / "*.json")):
             r = json.loads(Path(f).read_text())
             if r.get("status") != "ok":
@@ -102,8 +102,9 @@ def main() -> None:
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
     axes[0].set_ylabel(label)
-    axes[1].legend(fontsize=8, frameon=False, loc="lower right")
-    fig.tight_layout()
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=8.5, frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     fig.savefig(a.fig, dpi=160)
     print("wrote", a.fig, "and", a.csv)
     for r in rows:
